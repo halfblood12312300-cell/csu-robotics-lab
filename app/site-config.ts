@@ -87,10 +87,10 @@ export const fieldTypeLabels: Record<FieldType, string> = {
   number: "数字", date: "日期", select: "下拉单选", radio: "单选按钮", checkboxes: "多选", checkbox: "确认勾选",
 };
 export const defaultDirections = [
-  { id: "agent", number: "01", title: "专用智能体开发", en: "TASK AGENTS", desc: "大模型本质上只是在生成一连串 Token。怎么让它读懂目标、查资料、调用合适的功能模块，并在反馈回来后决定下一步，就是 Agent 要做的事。", tags: ["任务拆解", "模块调用", "执行反馈"] },
-  { id: "model", number: "02", title: "开源语言模型微调", en: "LANGUAGE MODELS", desc: "通用大模型很会聊天，但面对真实机器人接口和有限算力，常常不够稳、也不够快。我们从具体任务数据出发，微调并评测更懂机器人场景的开源模型。", tags: ["任务数据", "指令微调", "评测与部署"] },
-  { id: "system", number: "03", title: "机器人功能模块", en: "ROBOT SYSTEMS", desc: "不能每次让机器人向前走两米，都让大模型重新写一遍代码。我们基于 ROS 和设备 SDK，沉淀一套粒度合适、参数清晰、能稳定复用的“积木模块”。", tags: ["ROS / SDK", "功能封装", "实机联调"] },
-  { id: "vision", number: "04", title: "计算机视觉", en: "COMPUTER VISION", desc: "雷达能告诉机器人前面哪里有障碍，但要知道那里是不是一扇门、哪一份才是目标外卖，还得靠视觉。我们研究怎么把相机画面变成行动系统信得过的判断。", tags: ["目标识别", "场景理解", "多传感对齐"] },
+  { id: "agent", number: "01", title: "专用智能体开发", en: "TASK AGENTS", desc: "大语言模型本身只负责生成文字。怎么让它理解任务、查资料、调用已有的功能模块，并根据反馈决定下一步，就是 Agent 要做的事情。", tags: ["任务拆解", "模块调用", "执行反馈"] },
+  { id: "model", number: "02", title: "开源语言模型微调", en: "LANGUAGE MODELS", desc: "通用模型很擅长聊天，但直接用来控制机器人时，接口格式和响应速度往往不够理想。我们从具体任务数据出发，做微调、评测和本地部署。", tags: ["任务数据", "指令微调", "模型评测"] },
+  { id: "system", number: "03", title: "机器人功能模块", en: "ROBOT SYSTEMS", desc: "没必要每次让机器人走两米都让大模型重新写代码。我们基于 ROS 和设备 SDK，把导航、交互和基础动作封装成参数清楚、可以复用的模块。", tags: ["ROS / SDK", "功能封装", "实机测试"] },
+  { id: "vision", number: "04", title: "计算机视觉", en: "COMPUTER VISION", desc: "雷达能告诉机器人障碍物的距离和分布，但要知道前面是不是一扇门、哪份是目标物品，还得借助计算机视觉，把图像变成能用的环境判断。", tags: ["目标识别", "场景理解", "感知对齐"] },
 ];
 
 export function blankResearchDetail(): ResearchDetail {
@@ -115,10 +115,10 @@ const initialFields: FormField[] = [
 
 export const defaultSettings: Settings = {
   revision: 0, registrationOpen: false, deadline: "", contact: "", heroImage: "/media/a2-scene.jpg", heroVideo: "",
-  intro: "在已经具备运动能力的机器人身上，怎么让它听懂一句话、看清周围环境，并自己把一件事做完？我们依托数学、统计、计算机与控制方法，在真实机器人平台上一步步拆解这些问题。",
+  intro: "我们在现有的机器人平台上研究软件开发与智能化。简单来说，就是怎么让一台已经具备运动能力的机器人，知道自己该做什么，并能尽量自主地把任务完成。",
   location: "中南大学数学与统计学院\n数理楼238（实验室） · 数理楼236（办公室）",
   site: {
-    title: "CSU 机器人实验室 · 中南大学数学与统计学院", description: "中南大学数学与统计学院机器人实验室（数理楼238），专注在真实机器人平台上探索软件智能化：从大语言模型、专用智能体到功能模块与计算机视觉。",
+    title: "CSU 机器人实验室 · 中南大学数学与统计学院", description: "中南大学数学与统计学院机器人实验室（数理楼238），依托现有机器人平台开展软件智能化开发，关注专用智能体、语言模型微调、功能模块与计算机视觉。",
     name: "机器人实验室", subtitle: "中南大学 · 数学与统计学院", logo: "", logoAlt: "实验室标志",
     joinLabel: "加入我们", showJoin: true, adminLabel: "管理员登录", workbenchLabel: "管理工作台", showAdminLink: true,
     navLinks: [
@@ -130,21 +130,29 @@ export const defaultSettings: Settings = {
   },
   theme: { accentColor: "#244bd8", backgroundColor: "#ffffff", contentWidth: "standard", spacing: "comfortable", cornerStyle: "square", stickyHeader: true },
   home: {
-    modules: ["hero", "stats", "research", "platforms", "stories", "gallery", "banner"].map((id) => ({ id: id as HomeModuleId, enabled: true })),
+    modules: [
+      { id: "hero", enabled: true },
+      { id: "stats", enabled: true },
+      { id: "research", enabled: true },
+      { id: "platforms", enabled: true },
+      { id: "stories", enabled: true },
+      { id: "gallery", enabled: false },
+      { id: "banner", enabled: true },
+    ],
     hero: {
-      eyebrow: "CSU ROBOTICS LAB", title: "让机器人\n听懂一件事，", highlight: "自己把它做完。", note: "数理楼238实验室 · 236办公室｜欢迎对机器人软件开发有好奇心的同学", layout: "image-right",
+      eyebrow: "CSU ROBOTICS LAB", title: "让机器人\n理解任务，", highlight: "自主行动。", note: "实验室位于数理楼238，办公室位于数理楼236", layout: "image-right",
       imageAlt: "宇树 A2-W PRO 狗形机器人官方展示图", imageCredit: "设备展示图来自宇树官方资料，非实验室实拍",
-      photoLabel: "从一行代码，到走出实验室的门。", photoLabelEn: "FROM TOKENS TO REAL ACTIONS", visualLeft: "ROBOTICS × MATHEMATICS", visualRight: "拆解问题 · 动手验证",
-      primary: { label: "看看四个研究方向", href: "/#research", enabled: true }, secondary: { label: "了解拟开展项目", href: "/#platforms", enabled: true },
-      slides: [{ id: "hero-h2", enabled: true, url: "/media/h2-scene.jpg", alt: "宇树 H2 教育旗舰版人形机器人官方展示图", caption: "硬件已经能走能跑，软件怎么成为它的大脑？", credit: "设备展示图来自宇树官方资料，非实验室实拍" }],
+      photoLabel: "让已经会动的机器，知道自己该做什么。", photoLabelEn: "FROM INSTRUCTIONS TO ACTIONS", visualLeft: "ROBOTICS × MATHEMATICS", visualRight: "软件开发 · 实机验证",
+      primary: { label: "探索研究方向", href: "/#research", enabled: true }, secondary: { label: "了解拟开展项目", href: "/#platforms", enabled: true },
+      slides: [{ id: "hero-h2", enabled: true, url: "/media/h2-scene.jpg", alt: "宇树 H2 教育旗舰版人形机器人官方展示图", caption: "软件开发，很大程度上相当于机器人的大脑。", credit: "设备展示图来自宇树官方资料，非实验室实拍" }],
     },
     stats: { items: [
-      { id: "robots", enabled: true, value: "06", unit: "台", label: "宇树 A2-W PRO 与 H2 实机平台" },
-      { id: "directions", enabled: true, value: "04", unit: "个", label: "围绕软件智能化的研究方向" },
+      { id: "robots", enabled: true, value: "06", unit: "台", label: "宇树 A2-W PRO 与 H2 实机" },
+      { id: "directions", enabled: true, value: "04", unit: "个", label: "主要研究方向" },
       { id: "room", enabled: true, value: "238", unit: "室", label: "数理楼238实验室 · 236办公室" },
-    ], statement: "硬件不是我们现阶段的重点，\n我们更关心机器人怎么知道自己该做什么。" },
+    ], statement: "硬件不是我们现阶段考虑的重点，\n我们更关心机器人怎么知道自己该做什么。" },
     research: {
-      heading: { number: "01", eyebrow: "RESEARCH DIRECTIONS", title: "把“智能化”拆成四个具体问题。", description: "让机器人完成一次导览或取一趟外卖，看起来很日常，\n拆开之后，正好落在下面这四块工作里。" }, columns: 4,
+      heading: { number: "01", eyebrow: "RESEARCH DIRECTIONS", title: "我们具体在做什么。", description: "一个看起来很简单的任务，拆解下来往往会落到下面这四块工作里。" }, columns: 4,
       directions: defaultDirections.map((direction) => ({ ...direction, enabled: true, detail: structuredClone(researchDetails[direction.id as keyof typeof researchDetails]) })),
     },
     platforms: {
@@ -157,38 +165,38 @@ export const defaultSettings: Settings = {
       sources: [ { label: "宇树A2-W", href: "https://www.unitree.com/cn/mobile/A2-W/", enabled: true }, { label: "宇树H2", href: "https://www.unitree.com/cn/mobile/H2/", enabled: true } ],
     },
     projects: {
-      heading: { number: "02", eyebrow: "PLANNED PROJECTS", title: "先拿三件身边的事，\n当作练手和检验的考题。", description: "比起空谈“通用智能”，我们更想从真实校园场景切入。\n以下三个项目目前均处于规划与前期拆解阶段，欢迎一起把积木搭起来。" }, columns: 3,
+      heading: { number: "02", eyebrow: "PLANNED PROJECTS", title: "几个打算先做的题目。", description: "与其空泛地讨论智能化，不如先从几个身边的实际场景入手。\n以下项目都处于规划阶段，具体方案会在后续实验中慢慢明确。" }, columns: 3,
       items: [
-        { id: "museum-guide", enabled: true, kind: "拟开展项目 · 01", title: "机器人院史馆导览", subtitle: "", count: "", unit: "", description: "人带路讲解很简单，但让机器人在展厅里认清点位、避开参观人群、按节奏讲解并回答临时提问，正好能把室内导航、语音交互和 Agent 串联起来。", image: "", imageAlt: "", link: { label: "看看项目拆解", href: "/articles/three-planned-projects-explained", enabled: true } },
-        { id: "robot-delivery", enabled: true, kind: "拟开展项目 · 02", title: "机器狗拿外卖", subtitle: "", count: "", unit: "", description: "从数理楼238走出楼门、穿过校园道路、辨认取餐点与目标袋子再带回来——这件对人再普通不过的小事，几乎把导航、视觉识别和异常恢复全考了一遍。", image: "", imageAlt: "", link: { label: "看看项目拆解", href: "/articles/three-planned-projects-explained", enabled: true } },
-        { id: "robot-performance", enabled: true, kind: "拟开展项目 · 03", title: "机器人表演", subtitle: "", count: "", unit: "", description: "比起自由发挥，一场靠谱的校园表演考验的是动作模块的粒度设计、音乐节拍同步与多机配合稳定性。我们计划从基础动作库开始，逐步拼出完整节目。", image: "", imageAlt: "", link: { label: "看看项目拆解", href: "/articles/three-planned-projects-explained", enabled: true } },
+        { id: "museum-guide", enabled: true, kind: "拟开展项目 · 01", title: "机器人院史馆导览", subtitle: "", count: "", unit: "", description: "让人带路讲解很简单，但让机器人在院史馆里认清点位、避开参观人群、按顺序讲解并回答临时提问，涉及室内导航、语音交互和任务调度。", image: "", imageAlt: "", link: { label: "查看思路说明", href: "/articles/three-planned-projects-explained", enabled: true } },
+        { id: "robot-delivery", enabled: true, kind: "拟开展项目 · 02", title: "机器狗拿外卖", subtitle: "", count: "", unit: "", description: "从数理楼238走出楼门、沿校园道路到达取餐点、认出目标袋子再带回来。这件对人来说极其简单的事，拆解下来几乎涵盖了感知、导航和异常处理。", image: "", imageAlt: "", link: { label: "查看思路说明", href: "/articles/three-planned-projects-explained", enabled: true } },
+        { id: "robot-performance", enabled: true, kind: "拟开展项目 · 03", title: "机器人表演", subtitle: "", count: "", unit: "", description: "面向校园活动的动作编排与互动展示。重点在于把基础动作封装成稳定可控的模块，再按音乐节奏组合起来，而不是临时凑一段一次性的演示。", image: "", imageAlt: "", link: { label: "查看思路说明", href: "/articles/three-planned-projects-explained", enabled: true } },
       ],
-      note: "以上三个项目目前均处于规划与方案拆解阶段，尚未形成最终成品；具体实现路径会随着实机调试不断调整。", sources: [],
+      note: "这三个项目目前都处于规划阶段，具体研究内容与实施方式会根据实际设备条件和开发进展调整。", sources: [],
     },
     stories: {
-      heading: { number: "03", eyebrow: "IDEAS & UPDATES", title: "把想清楚的，和还在琢磨的，都写下来。", description: "比起只展示光鲜的结果，我们更想记录问题是怎么一步步拆开的。" },
-      moreLink: { label: "查看全部图文", href: "/articles", enabled: true }, limit: 6, columns: 3, excludeRecruitment: true,
+      heading: { number: "03", eyebrow: "IDEAS & UPDATES", title: "文章与动态。", description: "关于机器人软件开发的一些想法、设备说明和后续记录。" },
+      moreLink: { label: "全部文章", href: "/articles", enabled: true }, limit: 6, columns: 3, excludeRecruitment: true,
       featuredIds: ["what-we-mean-by-robotics-development", "why-math-students-build-robots", "three-planned-projects-explained", "from-general-llm-to-robot-brain", "how-a-robot-sees-the-room", "our-six-robots-and-sim-to-real"],
     },
-    gallery: { heading: { number: "04", eyebrow: "VISUAL NOTES", title: "一些设备与技术视角的图文切片。", description: "含宇树官方设备展示图与开源技术参考图（非实验室现场实拍），点击可阅读对应文章。" }, source: "articles", limit: 6, columns: 3, items: [] },
-    banner: { eyebrow: "START FROM ONE QUESTION", title: "先看懂一个具体问题，再决定要不要动手。", description: "如果你也好奇大语言模型怎么跨过 Token 去控制一台真实机器人，\n不妨先读读我们的导读文章和项目拆解，看看哪一块积木最让你感兴趣。", button: { label: "阅读全部图文", href: "/articles", enabled: true }, symbol: "∑", symbolCaption: "MATH → CODE → ROBOT" },
+    gallery: { heading: { number: "", eyebrow: "LAB IN MOTION", title: "实验影像", description: "" }, source: "articles", limit: 6, columns: 3, items: [] },
+    banner: { eyebrow: "EXPLORE OUR RESEARCH", title: "先看看我们在聊什么问题。", description: "如果你对大语言模型怎么控制真实机器人感兴趣，\n可以先读读文章里的导读和项目思路，看看有没有想一起琢磨的方向。", button: { label: "浏览项目与动态", href: "/articles", enabled: true }, symbol: "∑", symbolCaption: "IDEAS → ACTION" },
   },
   footer: {
-    title: "中南大学数学与统计学院\n机器人实验室", tagline: "实验室：数理楼238 · 办公室：数理楼236\n让机器人从理解一句话，走向自己把事做完。", contactTitle: "联系与地点", exploreTitle: "继续浏览",
-    aboutLink: { label: "回到首页概览", href: "/#about", enabled: true },
+    title: "中南大学数学与统计学院\n机器人实验室", tagline: "实验室位于数理楼238，办公室位于数理楼236。", contactTitle: "联系我们", exploreTitle: "探索更多",
+    aboutLink: { label: "了解实验室", href: "/#about", enabled: true },
     links: [ { id: "articles", label: "项目与动态", href: "/articles", enabled: true }, { id: "platforms", label: "拟开展项目", href: "/#platforms", enabled: true } ],
-    adminLabel: "管理入口", bottomLeft: "CSU · SCHOOL OF MATHEMATICS & STATISTICS · ROBOTICS LAB", bottomRight: "问题拆得够细，机器人就离真实世界更近一步。",
+    adminLabel: "管理入口", bottomLeft: "CSU · MATHEMATICS & STATISTICS · ROBOTICS LAB", bottomRight: "在真实机器人平台上，把问题一点点想明白。",
   },
   articles: {
-    eyebrow: "IDEAS & UPDATES", title: "项目与动态", description: "这里放着我们对机器人软件开发的思考、几个拟开展项目的拆解、设备平台说明，以及后续的实验记录。", emptyText: "暂时没有匹配的内容。",
+    eyebrow: "IDEAS & UPDATES", title: "项目与动态", description: "这里整理了我们对机器人软件开发的一些理解、拟开展项目的思路、平台说明，以及后续的实验记录。", emptyText: "暂时没有匹配的内容。",
     undatedLabel: "实验室介绍", coverLeft: "PERCEIVE", coverRight: "ACT", coverCaption: "从指令到行动",
     categories: ["招新通知", "研究导读", "平台介绍", "实验记录", "实验室动态"],
   },
   registration: {
-    mode: "internal", externalUrl: "", externalButton: "前往问卷星填写报名表", externalNote: "点击下方按钮前往问卷星填写报名表（约 3–5 分钟）。我们收到后会通过你留下的联系方式与你约时间交流。",
-    version: 1, eyebrow: "JOIN THE LAB", title: "如果你也想让它\n走出 238 的门。", intro: "不用一上来就会造整台机器人。带着你的好奇心，\n从一块模块、一组数据或一个视觉小问题开始，我们在数理楼238一起搭积木。",
-    infoTitle: "我们想找怎样的同行者", infoBody: "比起现成的履历，我们更看重你是不是真的对“让机器自己做判断”这件事好奇，愿不愿意沉下心查文档、写代码、对着报错一点点复盘。\n\n无论你是数学、统计、计算科学，还是计算机、自动化等其他专业的本科生或研究生，哪怕以前没碰过真机，只要有基础的编程或数学功底、能稳定投入时间，都很欢迎来聊聊。",
-    directionsTitle: "你可以先挑一块方向切入", directionsNote: "日常项目实践也可以自然衔接 2027 年大学生创新创业训练计划，以及后续科研、升学或工程履历积累。",
+    mode: "internal", externalUrl: "", externalButton: "前往问卷星填写报名表", externalNote: "请点击下方按钮前往问卷星填写报名信息，提交后我们会通过你留下的联系方式与你沟通。",
+    version: 1, eyebrow: "JOIN THE LAB", title: "欢迎来 238\n一起做点有意思的事。", intro: "不需要一开始就懂整套机器人系统。\n只要对这件事有兴趣，愿意花时间查文档、写代码、做实验，都可以从一个具体的小问题开始。",
+    infoTitle: "我们欢迎怎样的同学", infoBody: "欢迎本校不同专业、不同年级的同学。具备数学、统计、编程或机器学习基础的同学可以结合自己的特长切入，之前没有接触过真机但愿意认真学习的同学同样欢迎。\n\n平时做研究主要在数理楼238实验室，交流和办公在数理楼236。希望大家能稳定投入时间，遇到报错愿意慢慢查原因。",
+    directionsTitle: "可以参与的方向", directionsNote: "日常实践也可以为 2027 年大学生创新创业训练计划项目、后续科研或升学工作积累基础。",
     formEyebrow: "APPLICATION", formTitle: "加入实验室", formDescription: "请认真填写以下信息，便于后续交流。", closedMessage: "报名通道尚未开放。你可以先了解填写内容，开放时间请关注实验室通知。",
     submitLabel: "提交报名", closedButtonLabel: "报名暂未开放", consentText: "我确认填写的信息真实，并同意实验室仅为招新评估与联系使用这些信息。", privacyNote: "报名信息仅供实验室管理员查看",
     successTitle: "报名已收到", successMessage: "感谢你对实验室的关注。我们会通过你留下的联系方式与你沟通。", successLink: { label: "继续了解实验室", href: "/articles", enabled: true },

@@ -11,6 +11,7 @@ import { getArticles, getSettings } from "../api.ts";
 const m0004 = readFileSync(new URL("../migrations/0004_wjx_and_performance.sql", import.meta.url), "utf8");
 const m0005 = readFileSync(new URL("../migrations/0005_robotics_development_article.sql", import.meta.url), "utf8");
 const m0006 = readFileSync(new URL("../migrations/0006_content_upgrade.sql", import.meta.url), "utf8");
+const m0007 = readFileSync(new URL("../migrations/0007_tone_and_gallery_cleanup.sql", import.meta.url), "utf8");
 
 test("0006 content upgrade migration preserves owner article, welcome, and live registration config while removing only task-loop and platforms", async () => {
   const database = new TestDatabase();
@@ -93,6 +94,41 @@ test("0006 content upgrade migration preserves owner article, welcome, and live 
     const published = await getArticles(env, false);
     const snapshot = createPublicSnapshot({ settings, articles: published }, Date.now());
     assert.equal(snapshot.articles.length, 7);
+
+    // Apply 0007 tone refinement & gallery removal on top of 0006
+    database.sqlite.exec(m0007);
+    const settingsAfter0007 = await getSettings(env);
+    assert.ok(settingsSchema.safeParse(settingsAfter0007).success);
+    assert.equal(settingsAfter0007.revision, 10);
+    assert.equal(settingsAfter0007.registrationOpen, true);
+    assert.equal(settingsAfter0007.contact, "224127@csu.edu.cn");
+    assert.equal(settingsAfter0007.registration.mode, "external");
+    assert.equal(settingsAfter0007.registration.externalUrl, "https://www.wjx.top/vm/rbkF28c.aspx#");
+    const galleryModule = settingsAfter0007.home.modules.find((m) => m.id === "gallery");
+    assert.equal(galleryModule?.enabled, false);
+
+    const articlesAfter0007 = await getArticles(env, false);
+    assert.equal(articlesAfter0007.length, 7);
+    const ownerAfter0007 = articlesAfter0007.find((a: any) => a.id === "what-we-mean-by-robotics-development");
+    assert.equal(ownerAfter0007.body, "原文保留校验");
+    for (const newId of [
+      "why-math-students-build-robots",
+      "from-general-llm-to-robot-brain",
+      "how-a-robot-sees-the-room",
+      "three-planned-projects-explained",
+      "our-six-robots-and-sim-to-real",
+    ]) {
+      const a = articlesAfter0007.find((item: any) => item.id === newId);
+      assert.ok(a);
+      assert.deepEqual(a.media, []);
+      assert.equal(a.body.includes("**"), false, newId + " should not contain bold AI callouts");
+      assert.equal(a.body.includes("## "), false, newId + " should not contain mechanical headings");
+      for (const match of a.body.matchAll(/!\[[^\]]*\]\((\/media\/[^)]+)\)/g)) {
+        assert.ok(existsSync(resolve("public", match[1].slice(1))), "inline media exists: " + match[1]);
+      }
+    }
+    const snapshotAfter0007 = createPublicSnapshot({ settings: settingsAfter0007, articles: articlesAfter0007 }, Date.now() + 1000);
+    assert.equal(snapshotAfter0007.articles.length, 7);
   } finally {
     database.close();
   }
