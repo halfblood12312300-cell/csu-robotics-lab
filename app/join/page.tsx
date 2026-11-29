@@ -164,7 +164,7 @@ export default function Join({ preview = false }: { preview?: boolean }) {
         <p className="notice cms-lines">{open || preview ? form.externalNote : form.closedMessage}</p>
         {open && !preview ? <a className="button submit" href={form.externalUrl} target="_blank" rel="noopener noreferrer">{form.externalButton || "前往填写报名问卷"} <Send size={17} /></a> : <button className="button submit" disabled>{preview ? form.externalButton : form.closedButtonLabel}</button>}
         {settings.deadline && <p className="deadline-note">报名截止：{settings.deadline} 23:59（北京时间）</p>}
-        <p className="privacy-note"><ShieldCheck size={14} />报名信息由外部问卷平台收集，本站不接收重复报名。</p>
+        <p className="privacy-note"><ShieldCheck size={14} />报名表托管于外部问卷平台，提交后仅用于实验室招新评估与联系。</p>
       </div> : <><ErrorNotice error={error} />
       {success ? <div className="success" role="status"><CheckCircle2 size={52} /><h2>{form.successTitle}</h2>
         <p className="cms-lines">{form.successMessage}</p><small>报名编号：{success.slice(0, 8).toUpperCase()}</small>

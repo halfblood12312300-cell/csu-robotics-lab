@@ -122,6 +122,11 @@
   .public-site .footer>div:nth-child(3){display:block}.public-site .footer{grid-template-columns:1fr 1fr}
   .public-site .join-centered{max-width:700px}
 }
+@media(max-width:640px){
+  .public-site .section-heading{display:block}
+  .public-site .section-heading-aside{margin-top:16px;max-width:none}
+  .public-site .platform-grid.cms-grid,.public-site .article-grid.cms-grid,.public-site .media-grid.cms-grid{grid-template-columns:1fr}
+}
 @media(max-width:480px){
   .public-site .header{padding-inline:20px}.public-site .brand b{font-size:17px}.public-site .brand small{font-size:9px;letter-spacing:.3px}
   .public-site .hero-centered .hero-photo{height:285px}.public-site .hero h1{font-size:40px}
